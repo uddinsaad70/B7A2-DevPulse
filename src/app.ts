@@ -6,6 +6,7 @@ import express, {
 import cors from "cors";
 import logger from "./middleware/logger";
 import { globalErrorHandler } from "./middleware/globalErrorHandler";
+import { authRoute } from "./modules/auth/auth.route";
 
 const app: Application = express();
 
@@ -22,6 +23,9 @@ app.get("/", (req: Request, res: Response) => {
     message: "DevPulse API is running",
   });
 });
+
+// Routes
+app.use("/api/auth", authRoute);
 
 app.use(globalErrorHandler);
 
