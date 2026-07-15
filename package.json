@@ -1,0 +1,20 @@
+{
+  "name": "devpulse",
+  "version": "1.0.0",
+  "description": "DevPulse - Internal Tech Issue & Feature Tracker",
+  "main": "dist/server.js",
+  "scripts": {
+    "start": "node dist/server.js",
+    "dev": "tsx watch ./src/server.ts",
+    "build": "tsup",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "typescript": "5.9"
+  }
+}
