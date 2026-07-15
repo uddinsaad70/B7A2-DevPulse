@@ -4,6 +4,8 @@ import express, {
   type Response,
 } from "express";
 import cors from "cors";
+import logger from "./middleware/logger";
+import { globalErrorHandler } from "./middleware/globalErrorHandler";
 
 const app: Application = express();
 
@@ -11,6 +13,7 @@ const app: Application = express();
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(logger);
 
 // Health check route
 app.get("/", (req: Request, res: Response) => {
@@ -19,5 +22,7 @@ app.get("/", (req: Request, res: Response) => {
     message: "DevPulse API is running",
   });
 });
+
+app.use(globalErrorHandler);
 
 export default app;
