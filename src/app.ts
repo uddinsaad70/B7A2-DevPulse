@@ -5,6 +5,7 @@ import express, {
 } from "express";
 import cors from "cors";
 import logger from "./middleware/logger";
+import auth from "./middleware/auth";
 import { globalErrorHandler } from "./middleware/globalErrorHandler";
 import { authRoute } from "./modules/auth/auth.route";
 
