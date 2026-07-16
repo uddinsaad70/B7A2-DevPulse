@@ -5,6 +5,7 @@ type TResponse<T> = {
   success: boolean;
   message: string;
   data?: T;
+  errors?: unknown;
 };
 
 const sendResponse = <T>(res: Response, payload: TResponse<T>): void => {
@@ -12,6 +13,7 @@ const sendResponse = <T>(res: Response, payload: TResponse<T>): void => {
     success: payload.success,
     message: payload.message,
     data: payload.data,
+    errors: payload.errors,
   });
 };
 

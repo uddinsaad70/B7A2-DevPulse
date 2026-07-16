@@ -16,10 +16,12 @@ const createIssue = async (req: Request, res: Response) => {
       data: result,
     });
   } catch (error) {
+    const statusCode = error instanceof AppError ? error.statusCode : 500;
     sendResponse(res, {
-      statusCode: 500,
+      statusCode,
       success: false,
       message: error instanceof Error ? error.message : "Something went wrong",
+      errors: error instanceof Error ? error.message : "Something went wrong",
     });
   }
 };
@@ -34,10 +36,12 @@ const getAllIssues = async (req: Request, res: Response) => {
       data: result,
     });
   } catch (error) {
+    const statusCode = error instanceof AppError ? error.statusCode : 500;
     sendResponse(res, {
-      statusCode: 500,
+      statusCode,
       success: false,
       message: error instanceof Error ? error.message : "Something went wrong",
+      errors: error instanceof Error ? error.message : "Something went wrong",
     });
   }
 };
@@ -62,10 +66,12 @@ const getSingleIssue = async (req: Request, res: Response) => {
       data: result,
     });
   } catch (error) {
+    const statusCode = error instanceof AppError ? error.statusCode : 500;
     sendResponse(res, {
-      statusCode: 500,
+      statusCode,
       success: false,
       message: error instanceof Error ? error.message : "Something went wrong",
+      errors: error instanceof Error ? error.message : "Something went wrong",
     });
   }
 };
@@ -96,6 +102,7 @@ const updateIssue = async (req: Request, res: Response) => {
       statusCode,
       success: false,
       message: error instanceof Error ? error.message : "Something went wrong",
+      errors: error instanceof Error ? error.message : "Something went wrong",
     });
   }
 };
@@ -116,6 +123,7 @@ const deleteIssue = async (req: Request, res: Response) => {
       statusCode,
       success: false,
       message: error instanceof Error ? error.message : "Something went wrong",
+      errors: error instanceof Error ? error.message : "Something went wrong",
     });
   }
 };

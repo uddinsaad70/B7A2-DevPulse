@@ -72,8 +72,14 @@ const getAllIssuesFromDB = async (query: {
     const { reporter_id, ...issueData } = issue;
 
     return {
-      ...issueData,
-      reporter: reporter || null,
+      id: issue.id,
+      title: issue.title,
+      description: issue.description,
+      type: issue.type,
+      status: issue.status,
+      reporter,
+      created_at: issue.created_at,
+      updated_at: issue.updated_at,
     };
   });
 
@@ -101,8 +107,14 @@ const getSingleIssueFromDB = async (id: string) => {
   const { reporter_id, ...issueData } = issue;
 
   return {
-    ...issueData,
+    id: issue.id,
+    title: issue.title,
+    description: issue.description,
+    type: issue.type,
+    status: issue.status,
     reporter,
+    created_at: issue.created_at,
+    updated_at: issue.updated_at,
   };
 };
 
