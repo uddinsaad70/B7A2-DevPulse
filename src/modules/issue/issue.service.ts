@@ -1,5 +1,6 @@
 import { pool } from "../../db";
-import type { ICreateIssue } from "./issue.interface";
+import type { ICreateIssue, IUpdateIssue } from "./issue.interface";
+import AppError from "../../utils/AppError";
 
 const createIssueIntoDB = async (payload: ICreateIssue, reporterId: number) => {
   const { title, description, type } = payload;
@@ -104,8 +105,65 @@ const getSingleIssueFromDB = async (id: string) => {
     reporter,
   };
 };
+
+const updateIssueInDB = async (
+  id: string,
+  payload: IUpdateIssue,
+  user: { id: number; role: string },
+) => {
+  const issueResult = await pool.query(`SELECT * FROM issues WHERE id = $1`, [
+    id,
+  ]);
+
+  if (issueResult.rows.length === 0) {
+    throw new AppError(404, "Issue not found");
+  }
+
+  const issue = issueResult.rows[0];
+
+  if (user.role === "contributor") {
+    if (issue.reporter_id !== user.id) {
+      throw new AppError(403, "You can only update your own issues");
+    }
+    if (issue.status !== "open") {
+      throw new AppError(409, "You cannot update an issue that is not open");
+    }
+  }
+  const { title, description, type } = payload;
+
+  const result = await pool.query(
+    `
+    UPDATE issues
+    SET title = COALESCE($1, title),
+        description = COALESCE($2, description),
+        type = COALESCE($3, type),
+        updated_at = NOW()
+    WHERE id = $4
+    RETURNING *
+    `,
+    [title, description, type, id],
+  );
+
+  return result.rows[0];
+};
+
+const deleteIssueFromDB = async (id: string) => {
+  const result = await pool.query(
+    `DELETE FROM issues WHERE id = $1 RETURNING *`,
+    [id],
+  );
+
+  if (result.rows.length === 0) {
+    throw new AppError(404, "Issue not found");
+  }
+
+  return result.rows[0];
+};
+
 export const issueService = {
   createIssueIntoDB,
   getAllIssuesFromDB,
   getSingleIssueFromDB,
+  updateIssueInDB,
+  deleteIssueFromDB,
 };
