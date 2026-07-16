@@ -1,14 +1,14 @@
 import type { Request, Response } from "express";
 import { issueService } from "./issue.service";
+import { issueValidation } from "./issue.validation";
 import sendResponse from "../../utils/sendResponse";
 import AppError from "../../utils/AppError";
 
 const createIssue = async (req: Request, res: Response) => {
   try {
+    issueValidation.validateCreateIssue(req.body);
     const reporterId = req.user?.id;
-
     const result = await issueService.createIssueIntoDB(req.body, reporterId);
-
     sendResponse(res, {
       statusCode: 201,
       success: true,
@@ -78,6 +78,7 @@ const getSingleIssue = async (req: Request, res: Response) => {
 
 const updateIssue = async (req: Request, res: Response) => {
   try {
+    issueValidation.validateUpdateIssue(req.body);
     const { id } = req.params;
     const user = {
       id: req.user?.id,
