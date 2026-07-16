@@ -24,6 +24,25 @@ const createIssue = async (req: Request, res: Response) => {
   }
 };
 
+const getAllIssues = async (req: Request, res: Response) => {
+  try {
+    const result = await issueService.getAllIssuesFromDB(req.query);
+    sendResponse(res, {
+      statusCode: 200,
+      success: true,
+      message: "Issues retrived successfully",
+      data: result,
+    });
+  } catch (error) {
+    sendResponse(res, {
+      statusCode: 500,
+      success: false,
+      message: error instanceof Error ? error.message : "Something went wrong",
+    });
+  }
+};
+
 export const issueController = {
   createIssue,
+  getAllIssues,
 };
