@@ -8,6 +8,7 @@ import logger from "./middleware/logger";
 import auth from "./middleware/auth";
 import { globalErrorHandler } from "./middleware/globalErrorHandler";
 import { authRoute } from "./modules/auth/auth.route";
+import { issueRoute } from "./modules/issue/issue.route";
 
 const app: Application = express();
 
@@ -27,7 +28,7 @@ app.get("/", (req: Request, res: Response) => {
 
 // Routes
 app.use("/api/auth", authRoute);
-
+app.use("/api/issues", issueRoute);
 app.use(globalErrorHandler);
 
 export default app;
