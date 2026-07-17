@@ -6,9 +6,7 @@ DevPulse is a collaborative backend platform for software teams to report bugs, 
 
 ## 🔗 Live URL
 
-**Live API:** `https://your-deployment-url.vercel.app` _(update after deployment)_
-
-**Base URL for endpoints:** `https://your-deployment-url.vercel.app/api`
+**Live API:** `https://devpulse-eight-lake.vercel.app`
 
 ---
 
@@ -72,7 +70,7 @@ src/
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/yourusername/devpulse.git
+   git clone https://github.com/uddinsaad70/B7A2-DevPulse.git
    cd devpulse
    ```
 
